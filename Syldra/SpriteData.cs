@@ -233,11 +233,11 @@ namespace Syldra
         {
             switch (input.ToLower())
             {
-                case "Tight":
+                case "tight":
                     meshType = SpriteMeshType.Tight;
                     hasMeshType = true;
                     break;
-                case "FullRect":
+                case "fullrect":
                     meshType = SpriteMeshType.FullRect;
                     hasMeshType = true;
                     break;
