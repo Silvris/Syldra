@@ -47,12 +47,12 @@ namespace Syldra
                     textureRect.width = Mathf.Round(spr.rect.width);
                     textureRect.height = Mathf.Round(spr.rect.height);
                     //round the texture rect, since it gets mad when you give it decimals
-                    sprData += $"Rect = [{textureRect.x},{textureRect.y},{textureRect.width},{textureRect.height}]\n";
+                    sprData += FormattableString.Invariant($"Rect = [{textureRect.x},{textureRect.y},{textureRect.width},{textureRect.height}]\n");
                 }
-                else sprData += $"Rect = [{spr.rect.x},{spr.rect.y},{spr.rect.width},{spr.rect.height}]\n";
-                sprData += $"Pivot = [{spr.pivot.x / spr.rect.width},{spr.pivot.y / spr.rect.height}]\n";
-                sprData += $"PixelsPerUnit = {spr.pixelsPerUnit}\n";
-                sprData += $"Border = [{spr.border.x},{spr.border.y},{spr.border.z},{spr.border.w}]\n";
+                else sprData += FormattableString.Invariant($"Rect = [{spr.rect.x},{spr.rect.y},{spr.rect.width},{spr.rect.height}]\n");
+                sprData += FormattableString.Invariant($"Pivot = [{spr.pivot.x / spr.rect.width},{spr.pivot.y / spr.rect.height}]\n");
+                sprData += FormattableString.Invariant($"PixelsPerUnit = {spr.pixelsPerUnit}\n");
+                sprData += FormattableString.Invariant($"Border = [{spr.border.x},{spr.border.y},{spr.border.z},{spr.border.w}]\n");
                 sprData += $"WrapMode = {Enum.GetName(typeof(TextureWrapMode), spr.texture.wrapMode)}\n";
                 sprData += $"FilterMode = {Enum.GetName(typeof(FilterMode), spr.texture.filterMode)}\n";
                 File.WriteAllText(fullPath, sprData);
@@ -174,7 +174,7 @@ namespace Syldra
         }
         public void SetPPU(string input)
         {
-            pixelsPerUnit = Convert.ToSingle(input);
+            pixelsPerUnit = Convert.ToSingle(input, new CultureInfo("en-US"));
             hasPPU = true;
         }
         public void SetTextureOverride(string path)
@@ -233,11 +233,11 @@ namespace Syldra
         {
             switch (input.ToLower())
             {
-                case "Tight":
+                case "tight":
                     meshType = SpriteMeshType.Tight;
                     hasMeshType = true;
                     break;
-                case "FullRect":
+                case "fullrect":
                     meshType = SpriteMeshType.FullRect;
                     hasMeshType = true;
                     break;
